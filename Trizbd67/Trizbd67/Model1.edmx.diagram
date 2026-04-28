@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="d26622d081e9446eb9e305ba0ed5297d" Name="Diagram1" ZoomLevel="135">
+        <EntityTypeShape EntityType="AptekaModel.Customer" Width="1.5" PointX="0.75" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="AptekaModel.Drug" Width="1.5" PointX="3" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="AptekaModel.Drug_Log" Width="1.5" PointX="7.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="AptekaModel.Employee" Width="1.5" PointX="0.75" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="AptekaModel.Sale" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="AptekaModel.Sale_item" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="AptekaModel.Stock" Width="1.5" PointX="5.25" PointY="5.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="AptekaModel.Supplier" Width="1.5" PointX="6" PointY="8.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="AptekaModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="AptekaModel.Purchase" Width="1.5" PointX="8.25" PointY="4.75" IsExpanded="true" />
+        <AssociationConnector Association="AptekaModel.FK_Sale_Customer" ManuallyRouted="false" />
+        <AssociationConnector Association="AptekaModel.FK_Purchase_Drug" ManuallyRouted="false" />
+        <AssociationConnector Association="AptekaModel.FK_Sale_item_Drug" ManuallyRouted="false" />
+        <AssociationConnector Association="AptekaModel.FK_Stock_Drug" ManuallyRouted="false" />
+        <AssociationConnector Association="AptekaModel.FK_Sale_Employee" ManuallyRouted="false" />
+        <AssociationConnector Association="AptekaModel.FK_Sale_item_Sale" ManuallyRouted="false" />
+        <AssociationConnector Association="AptekaModel.FK_Purchase_Supplier" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

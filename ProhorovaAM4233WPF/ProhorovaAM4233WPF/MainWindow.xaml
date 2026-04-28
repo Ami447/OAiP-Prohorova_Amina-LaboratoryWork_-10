@@ -1,0 +1,66 @@
+﻿<Window x:Class="ProhorovaAM4233WPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ProhorovaAM4233WPF"
+        mc:Ignorable="d"
+        Title="Диспетчер документов" Height="450" Width="800"
+        >
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Menu Grid.Row="0" Background="LightGray">
+            <MenuItem Header="Файл" >
+                <MenuItem x:Name="menuOpen" Header="Открыть рисовку" Click="OpenEditor_Click"
+                          MouseEnter="OpenEditor_MouseEnter" MouseLeave="OpenEditor_MouseLeave"/>
+                <Separator/>
+                <MenuItem x:Name="menuExit" Header="Выход" Click="Exit_Click"
+                          MouseEnter="Exit_MouseEnter" MouseLeave="Exit_MouseLeave"
+                          InputGestureText="Esc"/>
+            </MenuItem>
+            <MenuItem Header="Цвет">
+                <MenuItem x:Name="menuLavender" Header="Лаванда" Click="Lavender_Click"
+                           MouseEnter="Lavender_MouseEnter" MouseLeave="Lavender_MouseLeave"/>
+                <MenuItem x:Name="menuBlue" Header="Голубой" Click="Blue_Click"
+                           MouseEnter="Blue_MouseEnter" MouseLeave="Blue_MouseLeave"/>
+                <MenuItem x:Name="menuDarkBlue" Header="Темно-синий" Click="DarkBlue_Click"
+                           MouseEnter="DarkBlue_MouseEnter" MouseLeave="DarkBlue_MouseLeave"/>
+            </MenuItem>
+            <MenuItem Header="Справка" >
+                <MenuItem x:Name="menuAbout" Header="О разработчике" Click="About_Click"
+                          MouseEnter="About_MouseEnter" MouseLeave="About_MouseLeave"/>
+            </MenuItem>
+        </Menu>
+
+        <ToolBar Grid.Row="1">
+            <Button x:Name="btnOpen" Content="Открыть рисовку" Click="OpenEditor_Click" Margin="2" IsDefault="True"/>
+            <Separator/>
+            <Button x:Name="btnExit" Content="Выход" Click="Exit_Click" Margin="2" IsCancel="True"
+                    MouseEnter="btnExit_MouseEnter" MouseLeave="btnExit_MouseLeave"/>
+            <Button x:Name="btnLavender" Content="Лаванда" Click="Lavender_Click" Margin="2"
+                    MouseEnter="btnLavender_MouseEnter" MouseLeave="btnLavender_MouseLeave"/>
+            <Button x:Name="btnBlue" Content="Голубой" Click="Blue_Click" Margin="2"
+                     MouseEnter="btnBlue_MouseEnter" MouseLeave="btnBlue_MouseLeave"/>
+            <Button x:Name="btnDarkBlue" Content="Темно-синий" Click="DarkBlue_Click" Margin="2"
+                     MouseEnter="btnDarkBlue_MouseEnter" MouseLeave="btnDarkBlue_MouseLeave"/>
+            <Button x:Name="btnAbout" Content="О разработчике" Click="About_Click" Margin="2"
+                     MouseEnter="About_MouseEnter" MouseLeave="About_MouseLeave"/>
+        </ToolBar>
+
+        <Border x:Name="MainBorder" Grid.Row="2" Background="White">
+            <TextBlock Text="Наведите мышь на кнопки" HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+        </Border>
+
+        <StatusBar Grid.Row="3">
+            <TextBlock x:Name="StatusText" Text="Готов"/>
+        </StatusBar>
+    </Grid>
+</Window>

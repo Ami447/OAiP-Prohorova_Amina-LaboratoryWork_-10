@@ -1,0 +1,53 @@
+﻿<Window x:Class="ProhorovaAM4233WPF.GraphicEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ProhorovaAM4233WPF"
+        mc:Ignorable="d"
+        Title="Графический редактор" Height="450" Width="800" WindowStartupLocation="CenterOwner">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="10">
+            <TextBlock Text="Выбор цвета кисти:" FontWeight="Bold"/>
+            <ComboBox x:Name="cmbColor" Margin="0,5" SelectionChanged="Color_SelectionChanged">
+                <ComboBoxItem Content="Черный" Background="Black" Foreground="White"/>
+                <ComboBoxItem Content="Красный" Background="Red" Foreground="White"/>
+                <ComboBoxItem Content="Синий" Background="Blue" Foreground="White"/>
+                <ComboBoxItem Content="Зеленый" Background="Green" Foreground="White"/>
+                <ComboBoxItem Content="Розовый" Background="LightPink" Foreground="Black"/>
+                <ComboBoxItem Content="Желтый" Background="Yellow" Foreground="Black"/>
+                <ComboBoxItem Content="Бирюзовый" Background="Turquoise" Foreground="Black"/>
+                <ComboBoxItem Content="Фиолетовый" Background="Violet" Foreground="White"/>
+            </ComboBox>
+
+            <TextBlock Text="Размер кисти:" FontWeight="Bold" Margin="0,10,0,0"/>
+            <Slider x:Name="sliderSize" Minimum="1" Maximum="20" Value="2" Margin="0,5"/>
+            <TextBlock Text="{Binding ElementName=sliderSize, Path=Value}" 
+                       Margin="0,0,0,10"/>
+
+            <TextBlock Text="Режим работы:" FontWeight="Bold"/>
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <RadioButton x:Name="rbDraw" Content="Рисование" GroupName="Mode"
+                             IsChecked="True" Checked="Mode_Changed" Margin="0,0,15,0"/>
+                <RadioButton x:Name="rbEdit" Content="Выделение" GroupName="Mode"
+                             Checked="Mode_Changed" Margin="0,0,15,0"/>
+                <RadioButton x:Name="rbDeleteStroke" Content="Удаление штриха" GroupName="Mode"
+                             Checked="Mode_Changed" Margin="0,0,15,0"/>
+                <RadioButton x:Name="rbDeletePoint" Content="Удаление по точкам" GroupName="Mode"
+                             Checked="Mode_Changed"/>
+            </StackPanel>
+
+            <Button x:Name="btnClear" Content="Очистить всё" Click="btnClear_Click" 
+                    Margin="0,10,0,0" Width="120" HorizontalAlignment="Left"/>
+        </StackPanel>
+
+        <InkCanvas x:Name="inkCanvas" Grid.Row="1" Background="White" Cursor="Pen"/>
+
+    </Grid>
+</Window>
